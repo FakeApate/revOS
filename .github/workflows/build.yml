@@ -22,11 +22,11 @@ jobs:
 
       - name: Build NixOS Image
         run: |
-          nix build .#nixosConfigurations.forensic-os.config.system.build.isoImage
-          mv result/iso/*.iso forensic-os.iso
+          nix build .#nixosConfigurations.revOS.config.system.build.isoImage
+          mv result/iso/*.iso revOS.iso
 
       - name: Upload Image Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: forensic-os
-          path: forensic-os.iso
+          name: revOS
+          path: revOS.iso
